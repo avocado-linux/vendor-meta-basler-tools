@@ -1,0 +1,68 @@
+Upstream-Status: Inappropriate [oe-core toolchain-version specific]
+
+diff --git a/src/genicam/genicam.i b/src/genicam/genicam.i
+index 0ef4396..5cf0157 100644
+--- a/src/genicam/genicam.i
++++ b/src/genicam/genicam.i
+@@ -27,6 +27,19 @@ ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ 
+ %module(directors="1", package="pypylon", docstring=DOCSTRING) genicam
+ %include "DoxyGenApi.i";
++
++// Newer SWIG no longer auto-provides the "t_output_helper" fragment that
++// this module's typemaps reference via fragment="t_output_helper" - it was
++// dropped from SWIG's own python library. Re-supply it in terms of the
++// still-present SWIG_Python_AppendOutput runtime helper.
++%fragment("t_output_helper", "header") {
++#ifndef SWIG_T_OUTPUT_HELPER_DEFINED
++#define SWIG_T_OUTPUT_HELPER_DEFINED
++SWIGINTERN PyObject* t_output_helper(PyObject* result, PyObject* obj) {
++  return SWIG_Python_AppendOutput(result, obj, 0);
++}
++#endif
++}
+ %begin %{
+ 
+ // allow debug builds of genicam wrapper against release build of python
+diff --git a/src/pylon/pylon.i b/src/pylon/pylon.i
+index 9c07dcf..dac68b7 100644
+--- a/src/pylon/pylon.i
++++ b/src/pylon/pylon.i
+@@ -27,6 +27,19 @@ ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ 
+ %module(directors="1", package="pypylon", docstring=DOCSTRING) pylon
+ %include "DoxyPylon.i";
++
++// Newer SWIG no longer auto-provides the "t_output_helper" fragment that
++// this module's typemaps reference via fragment="t_output_helper" - it was
++// dropped from SWIG's own python library. Re-supply it in terms of the
++// still-present SWIG_Python_AppendOutput runtime helper.
++%fragment("t_output_helper", "header") {
++#ifndef SWIG_T_OUTPUT_HELPER_DEFINED
++#define SWIG_T_OUTPUT_HELPER_DEFINED
++SWIGINTERN PyObject* t_output_helper(PyObject* result, PyObject* obj) {
++  return SWIG_Python_AppendOutput(result, obj, 0);
++}
++#endif
++}
+ %begin %{
+ // allow debug builds of genicam wrapper against release build of python
+ # ifdef _DEBUG
+diff --git a/src/pylon/GrabResultData.i b/src/pylon/GrabResultData.i
+index 928c46d..04ad86b 100644
+--- a/src/pylon/GrabResultData.i
++++ b/src/pylon/GrabResultData.i
+@@ -226,11 +226,11 @@
+         PyObject * result = 0;
+ 
+         PyObject * data = (dst) ? PyByteArray_FromStringAndSize((const char *) dst, new_size) : Py_None;
+-        result = SWIG_Python_AppendOutput(result, data);
++        result = SWIG_Python_AppendOutput(result, data, 0);
+         delete [] dst;
+ 
+         PyObject * tp = PyInt_FromLong((long) ret_pt);
+-        result = SWIG_Python_AppendOutput(result, tp);
++        result = SWIG_Python_AppendOutput(result, tp, 0);
+ 
+         return result;
+     }

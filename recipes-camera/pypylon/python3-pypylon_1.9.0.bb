@@ -8,7 +8,9 @@ PR = "r0"
 inherit setuptools3
 
 # Github source drive
-SRC_URI = "git://github.com/basler/pypylon.git;protocol=https;nobranch=1"
+SRC_URI = "git://github.com/basler/pypylon.git;protocol=https;nobranch=1 \
+           file://0001-swig-t_output_helper-compat.patch \
+"
 SRCREV = "c2a78fffffe2beab4d072c9a71bf53fac2a9c034"
 S = "${WORKDIR}/git"
 
