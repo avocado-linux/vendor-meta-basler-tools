@@ -3,7 +3,7 @@
 # we enable x11-forwarding when x11 is among the distro features
 PACKAGECONFIG:append = " ${@bb.utils.contains('DISTRO_FEATURES', 'x11', 'x11-forwarding', '', d)}"
 
-PACKAGECONFIG[x11-forwarding]= ""
+PACKAGECONFIG[x11-forwarding] = ""
 
 do_configure:append() {
     if ${@bb.utils.contains('PACKAGECONFIG', 'x11-forwarding', 'true', 'false', d)} ; then

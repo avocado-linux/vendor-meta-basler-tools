@@ -6,7 +6,7 @@ LIC_FILES_CHKSUM = "file://pylon/share/pylon/licenses/License.html;md5=6a23d6496
 
 PR = "r2"
 
-PYLON_FILE_NAME="pylon_6.2.0.21487_aarch64.selfsh"
+PYLON_FILE_NAME = "pylon_6.2.0.21487_aarch64.selfsh"
 
 
 SRC_URI = "https://artifacts.baslerweb.com/artifactory/embedded-vision-public/packages/${BPN}/${PYLON_FILE_NAME} \
