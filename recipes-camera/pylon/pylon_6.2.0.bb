@@ -110,11 +110,12 @@ python do_unpack:append() {
     bb.build.exec_func("check_basler_eula", d)
 
     pylon_archive = d.getVar('PYLON_FILE_NAME')
-    workdir = d.getVar('WORKDIR')
+    unpackdir = d.getVar('UNPACKDIR')
     srcdir = d.getVar('S')
 
+    bb.utils.mkdirhier(srcdir)
     bb.utils.remove(srcdir+'/pylon', recurse=True)
-    bb.process.run('sh %s/%s  --quiet --accept' % (workdir, pylon_archive), cwd=srcdir)
+    bb.process.run('sh %s/%s  --quiet --accept' % (unpackdir, pylon_archive), cwd=srcdir)
 }
 
 
@@ -126,6 +127,6 @@ do_install() {
     find ${D}/opt -perm 700 -exec chmod 755 {} \;
     find ${D}/opt -perm 600 -exec chmod 644 {} \;
 
-    install -D ${WORKDIR}/pylon-wrapper ${D}/usr/bin/pylon
+    install -D ${UNPACKDIR}/pylon-wrapper ${D}/usr/bin/pylon
 }
 
