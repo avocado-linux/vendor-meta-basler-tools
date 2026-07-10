@@ -37,6 +37,13 @@ do_write_config:append() {
 do_install:append(){
     patchelf --set-rpath /opt/pylon/lib ${D}${libdir}/libgstpylon-1.0.so
     patchelf --set-rpath /opt/pylon/lib ${D}${libdir}/gstreamer-1.0/libgstpylon.so
+
+    # meson bakes the pylon cmake finder's absolute recipe-sysroot staging
+    # path into gstpylon-1.0.pc's Libs.private/rpath (found via PYLON_ROOT
+    # above), which is a real TMPDIR path in the installed .pc file - fails
+    # the buildpaths QA check. pylon itself always lives at /opt/pylon on
+    # the target too, so strip the staging prefix back to that real path.
+    sed -i "s|${WORKDIR}/recipe-sysroot||g" ${D}${libdir}/pkgconfig/gstpylon-1.0.pc
 }
 
 FILES:${PN} = "${libdir}/gstreamer-1.0/libgstpylon.so ${libdir}/libgstpylon-1.0.so"
